@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitCore AI - Personal Fitness Companion</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme accent-cyan font-medium">
+  <!-- Ambient Background Glows -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <!-- AUTHENTICATION / WELCOME PORTAL -->
+  <div id="auth-overlay" class="auth-overlay">
+    <div class="auth-card glass-panel animate-fade-in">
+      <div class="auth-header">
+        <i class="fa-solid fa-brain-circuit neon-blue-text brand-logo-icon"></i>
+        <h2>Welcome to <span class="accent-text">FitCore AI</span></h2>
+        <p class="subtitle">Your personalized, scientifically grounded fitness coach.</p>
+      </div>
+
+      <!-- Tab Switchers -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="btn-auth-login-tab">Login</button>
+        <button type="button" class="auth-tab-btn" id="btn-auth-signup-tab">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-auth-login" class="auth-form-content">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="text" id="login-email" placeholder="name@example.com" value="hariprasadns121@gmail.com">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" value="hari2006007">
+        </div>
+        <div class="auth-forgot-row">
+          <a href="#" id="link-forgot-password">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Login to Account <i class="fa-solid fa-right-to-bracket"></i></button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="form-auth-signup" class="auth-form-content hidden">
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="text" id="signup-email" placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label for="signup-confirm">Confirm Password</label>
+          <input type="password" id="signup-confirm" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account <i class="fa-solid fa-user-plus"></i></button>
+      </form>
+
+      <div class="auth-separator">
+        <span>OR CONTINUE WITH</span>
+      </div>
+
+      <!-- Social Logins -->
+      <div class="social-auth-row">
+        <button type="button" class="btn btn-secondary social-btn" id="btn-auth-google">
+          <i class="fa-brands fa-google google-icon"></i> Google
+        </button>
+        <button type="button" class="btn btn-secondary social-btn" id="btn-auth-apple">
+          <i class="fa-brands fa-apple apple-icon"></i> Apple
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD FORGOT OVERLAY -->
+  <div id="forgot-modal" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3>Reset Password</h3>
+        <button class="btn-modal-close" id="btn-close-forgot">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="subtitle">Enter your registered email address and we will forward recovery guidelines.</p>
+        <div class="form-group" style="margin-top: 15px;">
+          <label for="forgot-email">Email Address</label>
+          <input type="text" id="forgot-email" placeholder="name@example.com">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-cancel-forgot">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-forgot">Send Instructions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTI-STEP ONBOARDING SYSTEM -->
+  <div id="onboarding-overlay" class="onboarding-overlay hidden">
+    <div class="onboarding-card glass-panel">
+      <div class="onboarding-header">
+        <div class="brand">
+          <i class="fa-solid fa-brain-circuit neon-blue-text"></i>
+          <span>FitCore <span class="accent-text">AI</span></span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-fill" id="onboarding-progress"></div>
+        </div>
+      </div>
+
+      <!-- Screen 1: Basic Information -->
+      <div class="onboarding-slide" data-slide="1">
+        <h2>Basic Information</h2>
+        <p class="subtitle">Establish your physical baseline for core mass calculations.</p>
+        
+        <div class="form-group">
+          <label for="user-name">What is your name?</label>
+          <input type="text" id="user-name" placeholder="Enter your name" value="Alexander" required>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="user-age">Age</label>
+            <input type="number" id="user-age" min="12" max="100" placeholder="25" value="28" required>
+          </div>
+          <div class="form-group">
+            <label for="user-gender">Gender</label>
+            <select id="user-gender">
+              <option value="male" selected>Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other / Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="user-height">Height (<span class="unit-lbl-height">cm</span>)</label>
+            <input type="number" id="user-height" min="100" max="250" placeholder="175" value="182" required>
+          </div>
+          <div class="form-group">
+            <label for="user-weight">Weight (<span class="unit-lbl-weight">kg</span>)</label>
+            <input type="number" id="user-weight" min="30" max="250" placeholder="70" value="82" required>
+          </div>
+        </div>
+
+        <div class="onboarding-nav">
+          <button class="btn btn-secondary btn-skip" data-next="2">Skip</button>
+          <button class="btn btn-primary btn-next" data-next="2">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Screen 2: Activity Level -->
+      <div class="onboarding-slide" data-slide="2">
+        <h2>Daily Activity Level</h2>
+        <p class="subtitle">What best describes your typical daily physical activity?</p>
+        
+        <div class="options-vertical-grid" id="activity-options">
+          <div class="option-card-row" data-value="sedentary">
+            <i class="fa-solid fa-couch"></i>
+            <div>
+              <h4>Mostly Sitting (Office/Student)</h4>
+              <span>Minimal moving, desk-bound lifestyle</span>
+            </div>
+          </div>
+          <div class="option-card-row" data-value="lightly-active">
+            <i class="fa-solid fa-walkie-talkie"></i>
+            <div>
+              <h4>Lightly Active</h4>
+              <span>Light exercise or active walking 1-3 days/wk</span>
+            </div>
+          </div>
+          <div class="option-card-row active" data-value="moderately-active">
+            <i class="fa-solid fa-person-walking"></i>
+            <div>
+              <h4>Moderately Active</h4>
+              <span>Moderate physical exertion or exercise 3-5 days/wk</span>
+            </div>
+          </div>
+          <div class="option-card-row" data-value="very-active">
+            <i class="fa-solid fa-person-running"></i>
+            <div>
+              <h4>Very Active</h4>
+              <span>Hard, intense workout sessions 6-7 days/wk</span>
+            </div>
+          </div>
+          <div class="option-card-row" data-value="athlete">
+            <i class="fa-solid fa-medal"></i>
+            <div>
+              <h4>Athlete / Hard Labor</h4>
+              <span>Elite athletic training daily or heavily active manual job</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboarding-nav">
+          <button class="btn btn-secondary btn-prev" data-prev="1"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary btn-next" data-next="3">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Screen 3: Fitness Goal -->
+      <div class="onboarding-slide" data-slide="3">
+        <h2>Fitness Goal</h2>
+        <p class="subtitle">Define the target outcome of your customized training splits.</p>
+        
+        <div class="options-grid" id="goal-options">
+          <div class="option-card" data-value="weight-loss">
+            <i class="fa-solid fa-fire"></i>
+            <span>Lose Weight</span>
+          </div>
+          <div class="option-card" data-value="fat-loss">
+            <i class="fa-solid fa-droplet-slash"></i>
+            <span>Lose Fat</span>
+          </div>
+          <div class="option-card active" data-value="muscle-gain">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span>Gain Muscle</span>
+          </div>
+          <div class="option-card" data-value="strength">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Build Strength</span>
+          </div>
+          <div class="option-card" data-value="endurance">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Improve Endurance</span>
+          </div>
+          <div class="option-card" data-value="general-fitness">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>Stay Healthy</span>
+          </div>
+          <div class="option-card" data-value="body-recomp">
+            <i class="fa-solid fa-arrows-spin"></i>
+            <span>Body Recomposition</span>
+          </div>
+        </div>
+
+        <div class="onboarding-nav">
+          <button class="btn btn-secondary btn-prev" data-prev="2"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary btn-next" data-next="4">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Screen 4: Workout Preference -->
+      <div class="onboarding-slide" data-slide="4">
+        <h2>Workout Preference</h2>
+        <p class="subtitle">Where do you plan to train and what equipment is available?</p>
+        
+        <div class="form-group">
+          <label>Training Environment</label>
+          <div class="options-row" id="location-options">
+            <div class="option-card active" data-value="home">
+              <i class="fa-solid fa-house"></i> Home Workout
+            </div>
+            <div class="option-card" data-value="gym">
+              <i class="fa-solid fa-building-columns"></i> Gym Workout
+            </div>
+          </div>
+        </div>
+
+        <!-- Home Equipment List -->
+        <div class="form-group equipment-group" id="home-equipment-selection">
+          <label>Available Tools (Select Multiple)</label>
+          <div class="options-grid">
+            <div class="option-card checkbox-card" data-value="no-equipment">
+              <i class="fa-solid fa-person"></i> No Equipment (Bodyweight)
+            </div>
+            <div class="option-card checkbox-card selected" data-value="dumbbells">
+              <i class="fa-solid fa-dumbbell"></i> Dumbbells
+            </div>
+            <div class="option-card checkbox-card" data-value="bands">
+              <i class="fa-solid fa-bezier-curve"></i> Resistance Bands
+            </div>
+            <div class="option-card checkbox-card" data-value="pullup-bar">
+              <i class="fa-solid fa-lines-leaning"></i> Pull-up Bar
+            </div>
+          </div>
+        </div>
+
+        <!-- Gym Equipment List -->
+        <div class="form-group equipment-group hidden" id="gym-equipment-selection">
+          <label>Gym Equipment Setup</label>
+          <div class="options-row">
+            <div class="option-card active" data-value="full">Full Commercial Gym</div>
+            <div class="option-card" data-value="basic">Basic Home/Hotel Gym</div>
+          </div>
+        </div>
+
+        <div class="onboarding-nav">
+          <button class="btn btn-secondary btn-prev" data-prev="3"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary btn-next" data-next="5">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Screen 5: Diet Preference -->
+      <div class="onboarding-slide" data-slide="5">
+        <h2>Diet Preference</h2>
+        <p class="subtitle">Select your base nutritional profile.</p>
+        
+        <div class="options-vertical-grid" id="diet-options">
+          <div class="option-card-row active" data-value="vegetarian">
+            <i class="fa-solid fa-seedling green-text"></i>
+            <div>
+              <h4>Vegetarian</h4>
+              <span>Excludes meat and fish; incorporates dairy/legumes</span>
+            </div>
+          </div>
+          <div class="option-card-row" data-value="non-veg">
+            <i class="fa-solid fa-drumstick-bite red-text"></i>
+            <div>
+              <h4>Non-Vegetarian</h4>
+              <span>Includes chicken, beef, fish, eggs, and plants</span>
+            </div>
+          </div>
+          <div class="option-card-row" data-value="vegan">
+            <i class="fa-solid fa-leaf green-text"></i>
+            <div>
+              <h4>Vegan</h4>
+              <span>Strictly plant-based; excludes all animal by-products</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboarding-nav">
+          <button class="btn btn-secondary btn-prev" data-prev="4"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary btn-next" data-next="6">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Screen 6: Health Information Checklist -->
+      <div class="onboarding-slide" data-slide="6">
+        <h2>Health Information</h2>
+        <p class="subtitle">Select any health conditions or orthopedic limitation areas (Select Multiple).</p>
+        
+        <div class="options-grid" id="health-options">
+          <div class="option-card checkbox-card" data-value="diabetes">Diabetes</div>
+          <div class="option-card checkbox-card" data-value="hypertension">High Blood Pressure</div>
+          <div class="option-card checkbox-card" data-value="heart-disease">Heart Disease</div>
+          <div class="option-card checkbox-card" data-value="asthma">Asthma</div>
+          <div class="option-card checkbox-card" data-value="knee-pain">Knee Pain</div>
+          <div class="option-card checkbox-card" data-value="back-pain">Back Pain</div>
+          <div class="option-card checkbox-card" data-value="joint-pain">Joint Pain</div>
+          <div class="option-card checkbox-card" data-value="surgery">Recent Surgery</div>
+          <div class="option-card checkbox-card" data-value="allergies">Allergies</div>
+          <div class="option-card checkbox-card selected" data-value="none">None</div>
+        </div>
+
+        <div class="onboarding-nav">
+          <button class="btn btn-secondary btn-prev" data-prev="5"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary btn-next" data-next="7">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Screen 7: Supplement Switch Preference -->
+      <div class="onboarding-slide" data-slide="7">
+        <h2>Supplement Preference</h2>
+        <p class="subtitle">Decide whether to enable synthetic supplement education guidelines.</p>
+        
+        <div class="form-group toggle-group-wrapper">
+          <div class="toggle-card glass-panel">
+            <div class="toggle-details">
+              <h4><i class="fa-solid fa-flask"></i> Enable Supplement Suggestions</h4>
+              <p>When enabled, educational guidelines for proteins/creatine appear. When disabled, the app operates strictly on natural whole-foods.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="user-supplements" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="safety-advisory alert-warning" style="margin-top: 15px;">
+          <h5><i class="fa-solid fa-shield-halved"></i> Safety Disclaimer</h5>
+          <p>FitCore AI functions strictly as an educational coaching assistant. Individuals with medical conditions, pregnancy, or joint limitations should consult a physician before initiating plans.</p>
+        </div>
+
+        <div class="onboarding-nav">
+          <button class="btn btn-secondary btn-prev" data-prev="6"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary btn-next" id="btn-finish-onboarding">Calculate & Generate <i class="fa-solid fa-calculator"></i></button>
+        </div>
+      </div>
+
+      <!-- Onboarding Slide 8: Summary Results Review -->
+      <div class="onboarding-slide" data-slide="8">
+        <h2>Your Metrics Calculated</h2>
+        <p class="subtitle">Based on peer-reviewed Mifflin-St Jeor physiology models:</p>
+        
+        <div class="results-grid">
+          <div class="results-card">
+            <span class="value-title">BMI</span>
+            <span class="value-number" id="result-bmi">22.8</span>
+            <span class="value-label" id="result-bmi-cat">Normal weight</span>
+          </div>
+          <div class="results-card">
+            <span class="value-title">BMR</span>
+            <span class="value-number" id="result-bmr">1,650</span>
+            <span class="value-label">kcal/day</span>
+          </div>
+          <div class="results-card">
+            <span class="value-title">TDEE</span>
+            <span class="value-number" id="result-tdee">2,268</span>
+            <span class="value-label">kcal/day</span>
+          </div>
+          <div class="results-card">
+            <span class="value-title">Daily Calories</span>
+            <span class="value-number" id="result-target-cals">2,568</span>
+            <span class="value-label">Target Intake</span>
+          </div>
+        </div>
+
+        <div class="results-macros">
+          <div class="macro-result-bar">
+            <span>Protein: <strong id="result-macro-p">150g</strong></span>
+            <span>Carbs: <strong id="result-macro-c">280g</strong></span>
+            <span>Fats: <strong id="result-macro-f">70g</strong></span>
+          </div>
+        </div>
+
+        <div class="onboarding-nav">
+          <div></div> <!-- Spacer -->
+          <button class="btn btn-primary" id="btn-enter-dashboard">Enter FitCore AI Dashboard <i class="fa-solid fa-door-open"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN APP WRAPPER -->
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION MENU (Desktop Mode) -->
+    <aside class="app-sidebar glass-panel">
+      <div class="sidebar-header">
+        <div class="brand">
+          <i class="fa-solid fa-brain-circuit neon-blue-text"></i>
+          <span>FitCore <span class="accent-text">AI</span></span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-target="dashboard">
+          <i class="fa-solid fa-chart-line"></i> <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" data-target="workout">
+          <i class="fa-solid fa-dumbbell"></i> <span>Workout</span>
+        </a>
+        <a href="#" class="nav-item" data-target="diet">
+          <i class="fa-solid fa-utensils"></i> <span>Nutrition</span>
+        </a>
+        <a href="#" class="nav-item" data-target="supplement-edu" id="nav-item-supplements">
+          <i class="fa-solid fa-flask"></i> <span>Supplements</span>
+        </a>
+        <a href="#" class="nav-item" data-target="ai-coach">
+          <i class="fa-solid fa-robot"></i> <span>AI Coach</span>
+        </a>
+        <a href="#" class="nav-item" data-target="progress">
+          <i class="fa-solid fa-chart-pie"></i> <span>Progress</span>
+        </a>
+        <a href="#" class="nav-item" data-target="settings">
+          <i class="fa-solid fa-sliders"></i> <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-profile-panel" id="sidebar-profile-panel">
+        <div class="sidebar-profile-panel-header">
+          <div class="sidebar-profile-avatar">
+            <i class="fa-solid fa-user-astronaut"></i>
+          </div>
+          <div class="sidebar-profile-info">
+            <h4 id="drawer-username">Alexander</h4>
+            <p id="drawer-email-lbl">alexander@fitcore.ai</p>
+          </div>
+          <button class="sidebar-profile-close-btn" id="btn-close-profile-panel" title="Close">&times;</button>
+        </div>
+        <div class="sidebar-profile-menu">
+          <div class="sidebar-profile-section-label">System &amp; Account</div>
+          <a href="#" class="drawer-item" data-action="profile"><i class="fa-regular fa-user"></i> Profile Details</a>
+          <a href="#" class="drawer-item" data-action="settings"><i class="fa-solid fa-sliders"></i> System Settings</a>
+          <a href="#" class="drawer-item" data-action="privacy"><i class="fa-solid fa-lock"></i> Privacy Statement</a>
+          <a href="#" class="drawer-item" data-action="about"><i class="fa-solid fa-circle-info"></i> About FitCore AI</a>
+          <a href="#" class="drawer-item" data-action="help"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+          <hr class="drawer-divider">
+          <a href="#" class="drawer-item red-text" id="btn-drawer-logout"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-status-card" id="btn-sidebar-profile-card">
+          <div class="user-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+          <div class="user-info">
+            <h5 id="sidebar-username">Alexander</h5>
+            <p id="sidebar-usergoal">Goal: Gain Muscle</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT CANVAS -->
+    <main class="app-main">
+      
+      <!-- TOP APP HEADER -->
+      <header class="app-header glass-panel">
+        <div class="header-left">
+          <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle Sidebar"><i class="fa-solid fa-bars"></i></button>
+          <h1 id="page-title">Home</h1>
+        </div>
+
+        <div class="header-right">
+          <div class="header-metric" title="Streak Counter">
+            <i class="fa-solid fa-fire fire-glow"></i>
+            <span class="metric-num" id="header-streak">1 Day</span>
+          </div>
+          <div class="header-metric" title="Hydration progress">
+            <i class="fa-solid fa-glass-water water-glow"></i>
+            <span class="metric-num" id="header-water-val">0.0 / 2.5 L</span>
+          </div>
+
+          <!-- TOP-RIGHT SUPPLEMENT SUGGESTIONS SQUARE TOGGLE BUTTON -->
+          <button class="btn-square-settings-toggle" id="btn-header-supp-toggle" title="Supplement Suggestion Toggle">
+            <i class="fa-solid fa-flask icon-supp-flask"></i>
+          </button>
+
+          <button class="btn btn-icon-round" id="btn-quick-log" title="Quick Logger"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </header>
+
+      <!-- PANELS (Dynamic Views) -->
+      <div class="panels-container">
+        
+        <!-- ================= HOME DASHBOARD PANEL ================= -->
+        <section id="panel-dashboard" class="app-panel active">
+          <div class="dashboard-welcome">
+            <div class="welcome-text">
+              <h2>Welcome back, <span id="dash-greeting-name">Alexander</span>!</h2>
+              <p class="motivation-quote" id="dash-quote">"Consistency beats intensity. Show up every day."</p>
+            </div>
+            <div class="welcome-action">
+              <span class="badge badge-success" id="dash-injury-warning-badge" style="display:none;"><i class="fa-solid fa-shield-halved"></i> Injury Adaptations Active</span>
+            </div>
+          </div>
+
+          <!-- DAILY TARGET ACTION PLAN -->
+          <div class="target-action-card glass-panel" style="padding: 20px; display: flex; flex-direction: column; gap: 15px;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 8px;">
+              <h3 style="font-size: 15px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-circle-check icon-cyan" style="color: var(--accent-primary);"></i>
+                What should I do today?
+              </h3>
+              <span class="badge badge-cyber" id="dash-action-day-lbl">Daily Targets</span>
+            </div>
+            <div class="action-checklist-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+              <label class="action-check-item" style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 13px;">
+                <input type="checkbox" id="chk-todo-workout" class="todo-check" style="width: auto;">
+                <span id="txt-todo-workout">Complete Daily Workout</span>
+              </label>
+              <label class="action-check-item" style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 13px;">
+                <input type="checkbox" id="chk-todo-diet" class="todo-check" style="width: auto;">
+                <span>Hit Target Calories & Protein</span>
+              </label>
+              <label class="action-check-item" style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 13px;">
+                <input type="checkbox" id="chk-todo-water" class="todo-check" style="width: auto;">
+                <span>Log Daily Hydration Target</span>
+              </label>
+              <label class="action-check-item" style="display: flex; align-items: center; gap: 12px; cursor: pointer; font-size: 13px;">
+                <input type="checkbox" id="chk-todo-recovery" class="todo-check" style="width: auto;">
+                <span>Submit Daily Recovery Metrics</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- VISUAL CENTERPIECE: HOME / GYM WORKOUT SELECTOR -->
+          <div class="workout-selector-centerpiece glass-panel">
+            <div class="selector-header">
+              <h2><i class="fa-solid fa-dumbbell icon-cyan"></i> Workout Mode Centerpiece</h2>
+              <p>Select your active training environment and equipment status.</p>
+            </div>
+            
+            <div class="selector-options-row">
+              <div class="workout-option-card active" id="btn-workout-select-home">
+                <i class="fa-solid fa-house"></i>
+                <h3>HOME WORKOUT</h3>
+                <span>No gear or dumbbells</span>
+              </div>
+              <div class="workout-option-card" id="btn-workout-select-gym">
+                <i class="fa-solid fa-building-columns"></i>
+                <h3>GYM WORKOUT</h3>
+                <span>Full machine resistances</span>
+              </div>
+            </div>
+
+            <div class="selector-subtoggles-row">
+              <span class="toggle-label">Equipment Mode:</span>
+              <div class="subtoggles-buttons">
+                <button class="btn btn-xs btn-primary" id="btn-eq-toggle-off">Without Tools/Equipment (Bodyweight)</button>
+                <button class="btn btn-xs btn-outline" id="btn-eq-toggle-on">With Tools/Equipment (Dumbbells/Bands)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Ring Trackers -->
+          <div class="dashboard-rings-grid">
+            
+            <div class="ring-card glass-panel">
+              <div class="ring-svg-container">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                  <circle class="ring-fill ring-cals" id="ring-cals-fill" cx="50" cy="50" r="40"></circle>
+                </svg>
+                <div class="ring-content">
+                  <span class="ring-val" id="dash-calories-val">0</span>
+                  <span class="ring-max" id="dash-calories-target">/ 2500 kcal</span>
+                </div>
+              </div>
+              <span class="ring-label"><i class="fa-solid fa-bolt"></i> Daily Calories</span>
+            </div>
+
+            <div class="ring-card glass-panel">
+              <div class="ring-svg-container">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                  <circle class="ring-fill ring-protein" id="ring-protein-fill" cx="50" cy="50" r="40"></circle>
+                </svg>
+                <div class="ring-content">
+                  <span class="ring-val" id="dash-protein-val">0</span>
+                  <span class="ring-max" id="dash-protein-target">/ 150 g</span>
+                </div>
+              </div>
+              <span class="ring-label"><i class="fa-solid fa-egg"></i> Protein Progress</span>
+            </div>
+
+            <div class="ring-card glass-panel">
+              <div class="ring-svg-container">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                  <circle class="ring-fill ring-water" id="ring-water-fill" cx="50" cy="50" r="40"></circle>
+                </svg>
+                <div class="ring-content">
+                  <span class="ring-val" id="dash-water-curr">0.0</span>
+                  <span class="ring-max" id="dash-water-target">/ 2.5 L</span>
+                </div>
+              </div>
+              <span class="ring-label"><i class="fa-solid fa-glass-water"></i> Water Intake</span>
+              <div class="ring-actions">
+                <button class="btn btn-xs btn-outline" id="btn-add-water-250">+250ml</button>
+                <button class="btn btn-xs btn-outline" id="btn-add-water-500">+500ml</button>
+              </div>
+            </div>
+
+            <div class="ring-card glass-panel">
+              <div class="ring-svg-container">
+                <svg class="ring-svg" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                  <circle class="ring-fill ring-sleep" id="ring-sleep-fill" cx="50" cy="50" r="40"></circle>
+                </svg>
+                <div class="ring-content">
+                  <span class="ring-val" id="dash-sleep-curr">0</span>
+                  <span class="ring-max" id="dash-sleep-target">/ 8 hrs</span>
+                </div>
+              </div>
+              <span class="ring-label"><i class="fa-solid fa-bed"></i> Sleep Log</span>
+              <div class="ring-actions">
+                <button class="btn btn-xs btn-outline" id="btn-log-sleep">+1 Hr</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Dashboard Double Grid -->
+          <div class="dashboard-split-grid">
+            
+            <div class="split-card glass-panel">
+              <div class="card-header-actions">
+                <h3><i class="fa-solid fa-calendar-day icon-cyan"></i> Today's Workout</h3>
+                <span class="card-badge" id="dash-workout-type">Home • Muscle Gain</span>
+              </div>
+              <div class="workout-summary-content" id="dash-workout-summary">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="split-card glass-panel">
+              <div class="card-header-actions">
+                <h3><i class="fa-solid fa-plate-wheat icon-purple"></i> Today's Meals</h3>
+                <span class="card-badge" id="dash-diet-preference">Vegetarian</span>
+              </div>
+              <div class="nutrition-summary-content">
+                <div class="dash-meals-preview" id="dash-meals-list">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="dashboard-trends-grid">
+            <div class="trend-spark-card glass-panel">
+              <div class="spark-info">
+                <h4>Physiological Baseline</h4>
+                <div class="spark-metrics">
+                  <div><span>Weight:</span> <strong id="dash-metric-weight">82.0 kg</strong></div>
+                  <div><span>BMI:</span> <strong id="dash-metric-bmi">24.8</strong></div>
+                </div>
+              </div>
+              <div class="spark-chart-container">
+                <canvas id="dash-weight-spark-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- RECOVERY SCORE CALCULATOR -->
+            <div class="recovery-score-card glass-panel" style="padding: 20px; display: flex; flex-direction: column; gap: 15px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h4 style="font-size: 14px;"><i class="fa-solid fa-kit-medical icon-cyan" style="color: var(--accent-primary);"></i> Daily Recovery Score</h4>
+                <span class="badge badge-success" id="recovery-score-badge">100%</span>
+              </div>
+              
+              <div class="recovery-sliders" style="display: flex; flex-direction: column; gap: 10px; font-size: 11px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span>Sleep:</span>
+                  <input type="range" id="rec-sleep" min="1" max="10" value="8" style="width: 60%; accent-color: var(--accent-primary);">
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span>Energy:</span>
+                  <input type="range" id="rec-energy" min="1" max="10" value="8" style="width: 60%; accent-color: var(--accent-primary);">
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span>Soreness (10=None):</span>
+                  <input type="range" id="rec-soreness" min="1" max="10" value="8" style="width: 60%; accent-color: var(--accent-primary);">
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span>Stress (10=None):</span>
+                  <input type="range" id="rec-stress" min="1" max="10" value="8" style="width: 60%; accent-color: var(--accent-primary);">
+                </div>
+              </div>
+              
+              <button class="btn btn-xs btn-primary btn-full" id="btn-submit-recovery-score">Calculate & Sync Score</button>
+            </div>
+
+            <div class="active-coach-spark-card glass-panel">
+              <div class="coach-avatar-small">
+                <i class="fa-solid fa-robot"></i>
+                <div class="status-indicator online"></div>
+              </div>
+              <div class="coach-spark-bubble">
+                <h5>AI Daily Coach Tip</h5>
+                <p id="coach-dashboard-bubble">"Keep your progressive sets high today. Hydration levels look low, drink 500ml before starting."</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= WORKOUT MODULE PANEL ================= -->
+        <section id="panel-workout" class="app-panel">
+          <div class="section-banner glass-panel">
+            <div class="banner-info">
+              <h2>Your Daily Workout Routines</h2>
+              <p>Modified dynamically by your AI coach. Tap any card below to start instructions and the rest timer.</p>
+              <div class="active-modifier-tag" style="margin-top: 8px; font-size: 0.85rem; color: var(--accent-color); font-weight: 500;">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Active Override: <span id="workout-modifier-active">None</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Exercise List -->
+          <div class="exercise-list-grid" id="panel-workout-exercises-container">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ================= NUTRITION PANEL ================= -->
+        <section id="panel-diet" class="app-panel">
+          <div class="nutrition-header-dashboard">
+            <div class="nutri-main-stats glass-panel">
+              <h3>Calorie & Macronutrient Budget</h3>
+              <div class="cals-budget-row">
+                <div class="nutri-metric-circle">
+                  <span class="val" id="nutri-cals-consumed">0</span>
+                  <span class="lbl">Consumed kcal</span>
+                </div>
+                <div class="nutri-separator"><i class="fa-solid fa-right-long"></i></div>
+                <div class="nutri-metric-circle outline">
+                  <span class="val" id="nutri-cals-target">2500</span>
+                  <span class="lbl">Target kcal</span>
+                </div>
+                <div class="nutri-separator"><i class="fa-solid fa-equals"></i></div>
+                <div class="nutri-metric-circle glow">
+                  <span class="val" id="nutri-cals-remaining">2500</span>
+                  <span class="lbl">Remaining kcal</span>
+                </div>
+              </div>
+
+              <div class="nutri-macros-progress-bars">
+                <div class="progress-bar-labeled">
+                  <div class="bar-labels"><span>Protein</span><span id="nutri-macro-p-text">0 / 150g</span></div>
+                  <div class="bar-outer"><div class="bar-inner bar-p" id="nutri-macro-p-bar"></div></div>
+                </div>
+                <div class="progress-bar-labeled">
+                  <div class="bar-labels"><span>Carbohydrates</span><span id="nutri-macro-c-text">0 / 280g</span></div>
+                  <div class="bar-outer"><div class="bar-inner bar-c" id="nutri-macro-c-bar"></div></div>
+                </div>
+                <div class="progress-bar-labeled">
+                  <div class="bar-labels"><span>Fats</span><span id="nutri-macro-f-text">0 / 70g</span></div>
+                  <div class="bar-outer"><div class="bar-inner bar-f" id="nutri-macro-f-bar"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nutri-info-sidebar glass-panel">
+              <h3>Diet Configuration</h3>
+              <div class="nutri-info-item">
+                <span class="label">Profile Pattern:</span>
+                <span class="val badge badge-cyber" id="nutri-diet-profile">Vegetarian</span>
+              </div>
+              <div class="nutri-info-item">
+                <span class="label">Supplement Suggestions:</span>
+                <span class="val badge badge-danger" id="nutri-supps-status">Disabled</span>
+              </div>
+              <div class="nutri-info-item" style="flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 5px;">
+                <span class="label">Daily Diet Budget Tier:</span>
+                <select id="diet-budget-tier" style="padding: 8px 12px; font-size: 13px;">
+                  <option value="100">Budget Plan (₹100/day)</option>
+                  <option value="300" selected>Standard Plan (₹300/day)</option>
+                  <option value="600">Premium Plan (₹600/day)</option>
+                </select>
+              </div>
+              <div class="nutri-info-message" id="nutri-supps-replacement-note">
+                <!-- replacement descriptions -->
+              </div>
+            </div>
+          </div>
+
+          <!-- DIET TABS: Vegetarian vs Non-Vegetarian vs Vegan -->
+          <div class="diet-tabs-card glass-panel">
+            <div class="diet-tabs-nav">
+              <button class="diet-tab-btn active" id="btn-diet-tab-veg" data-diet="vegetarian"><i class="fa-solid fa-seedling"></i> Vegetarian</button>
+              <button class="diet-tab-btn" id="btn-diet-tab-nonveg" data-diet="non-veg"><i class="fa-solid fa-drumstick-bite"></i> Non-Vegetarian</button>
+              <button class="diet-tab-btn" id="btn-diet-tab-vegan" data-diet="vegan"><i class="fa-solid fa-leaf"></i> Vegan</button>
+            </div>
+            
+            <div class="meals-schedule-container" style="margin-top: 20px;">
+              <div class="meals-list-grid" id="nutrition-meals-container">
+                <!-- Dynamically populated meals cards -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SUPPLEMENT SCIENCE PANEL ================= -->
+        <section id="panel-supplement-edu" class="app-panel">
+          <div class="supplement-edu-header glass-panel">
+            <div class="sup-title">
+              <h2>Supplement Science & Whole Food Matrix</h2>
+              <p>Peer-reviewed educational database. We never display product bottles, brands, or commercial logos. Below are details regarding typical dosing, side effects, and equivalent natural foods.</p>
+            </div>
+            <div class="search-bar-container">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="supp-search-input" placeholder="Search supplement database...">
+            </div>
+          </div>
+
+          <div class="supplements-catalog-grid" id="supplement-catalog-container">
+            <!-- Dynamically populated from script -->
+          </div>
+        </section>
+
+        <!-- ================= AI FITNESS COACH PANEL ================= -->
+        <section id="panel-ai-coach" class="app-panel">
+          <div class="coach-workspace-layout">
+            
+            <!-- Chat Console -->
+            <div class="coach-chat-console glass-panel">
+              <div class="chat-header">
+                <div class="coach-header-avatar">
+                  <i class="fa-solid fa-robot"></i>
+                  <span class="online-dot"></span>
+                </div>
+                <div class="coach-header-details">
+                  <h3>Coach FitCore AI</h3>
+                  <p>Answers fitness and nutrition questions utilizing your saved profile</p>
+                </div>
+              </div>
+
+              <!-- Message History -->
+              <div class="chat-history-box" id="coach-chat-history">
+                <div class="chat-message coach">
+                  <div class="message-bubble">
+                    Hello! I'm your AI Fitness Coach. I modify your daily program parameters in real-time. Try choosing a prompt button below or typing a question:
+                    <ul>
+                      <li>"I only have 20 minutes today."</li>
+                      <li>"I have knee pain today."</li>
+                      <li>"I don't have dumbbells for this routine."</li>
+                      <li>"I forgot breakfast."</li>
+                    </ul>
+                  </div>
+                  <span class="msg-time">Just now</span>
+                </div>
+              </div>
+
+              <!-- Quick Adapt buttons -->
+              <div class="quick-adapt-bar">
+                <button class="btn btn-xs btn-outline btn-quick-query" data-query="I only have 20 minutes today.">
+                  <i class="fa-regular fa-clock"></i> 20-Min Workout
+                </button>
+                <button class="btn btn-xs btn-outline btn-quick-query" data-query="I have knee pain today.">
+                  <i class="fa-solid fa-person-falling-burst"></i> Knee Pain Mod
+                </button>
+                <button class="btn btn-xs btn-outline btn-quick-query" data-query="I don't have dumbbells.">
+                  <i class="fa-solid fa-ban"></i> No Dumbbells
+                </button>
+                <button class="btn btn-xs btn-outline btn-quick-query" data-query="I skipped a meal.">
+                  <i class="fa-solid fa-utensils"></i> Skipped Meal
+                </button>
+              </div>
+
+              <!-- Chat Input -->
+              <div class="chat-input-bar">
+                <input type="text" id="coach-chat-input" placeholder="Ask your coach anything...">
+                <button class="btn btn-primary" id="btn-coach-send-message"><i class="fa-regular fa-paper-plane"></i></button>
+              </div>
+            </div>
+
+            <!-- Active Coach Logs / Adapting Log -->
+            <div class="coach-active-effects glass-panel">
+              <h3>Active Program Adaptations</h3>
+              <p class="subtitle">NLP overrides applied to the active program layout:</p>
+              
+              <div class="adaptations-timeline" id="coach-adaptations-container">
+                <div class="empty-adaptations">
+                  <i class="fa-solid fa-shield-cat"></i>
+                  <p>No active overrides. Use chat commands to swap exercises, adjust times, or rollover macros!</p>
+                </div>
+              </div>
+
+              <div class="recovery-advisory-card">
+                <h4><i class="fa-solid fa-kit-medical icon-cyan"></i> Educational Advisory</h4>
+                <ul class="advisory-list" id="coach-recovery-advice">
+                  <li>Consult a medical doctor if you have active back or joint pain before exercising.</li>
+                  <li>Maintain at least 2.5L water on active home session days.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= PROGRESS / ANALYTICS PANEL ================= -->
+        <section id="panel-progress" class="app-panel">
+          <div class="progress-split-layout">
+            
+            <div class="progress-left-side">
+              
+              <div class="progress-photo-card glass-panel">
+                <h3>Progress Photo Upload</h3>
+                <p class="subtitle">Upload monthly photos to analyze postural structures and volume ratios.</p>
+                <div class="mock-upload-container" id="evo-upload-box">
+                  <i class="fa-solid fa-camera-retro camera-upload-icon animate-pulse"></i>
+                  <h4>Upload Progress Photo</h4>
+                  <p>Drag and drop or browse to upload monthly photo</p>
+                  <input type="file" id="evo-photo-file" accept="image/*" class="hidden">
+                  <button class="btn btn-primary" id="btn-evo-browse">Browse Image</button>
+                </div>
+
+                <div class="analysis-canvas-wrapper hidden" id="evo-analysis-wrapper">
+                  <div class="avatar-canvas-container" id="avatar-canvas-container">
+                    <div class="posture-grid-line h-line line-shoulders" style="top: 25%;"></div>
+                    <div class="posture-grid-line h-line line-hips" style="top: 55%;"></div>
+                    <div class="posture-grid-line v-line line-center" style="left: 50%;"></div>
+                    
+                    <div class="posture-node node-head" style="top: 10%; left: 50%;" data-tip="Neck Alignment: Neutral (0.5° tilt)"></div>
+                    <div class="posture-node node-shoulder-l" style="top: 25%; left: 38%;" data-tip="Shoulder L: -1.2cm (Slight Left Dip)"></div>
+                    <div class="posture-node node-shoulder-r" style="top: 25%; left: 62%;" data-tip="Shoulder R: Stable"></div>
+                    <div class="posture-node node-hip-l" style="top: 55%; left: 40%;" data-tip="Hip Alignment: Even"></div>
+                    <div class="posture-node node-hip-r" style="top: 55%; left: 60%;" data-tip="Hip Alignment: Even"></div>
+                    
+                    <div class="mock-body-silhouette" id="mock-body-silhouette">
+                      <svg viewBox="0 0 100 200" class="svg-silhouette">
+                        <circle cx="50" cy="20" r="10" fill="rgba(0, 242, 254, 0.1)" stroke="#00F2FE" stroke-width="1.5"></circle>
+                        <path d="M40 30 L60 30 L65 50 L58 110 L60 160 L55 200 L50 200 M40 30 L35 50 L42 110 L40 160 L45 200 L50 200" fill="rgba(0, 242, 254, 0.05)" stroke="#00F2FE" stroke-width="1.5"></path>
+                        <path d="M35 50 L25 100 M65 50 L75 100" stroke="#00F2FE" stroke-width="1.5"></path>
+                      </svg>
+                    </div>
+                    <img src="" id="evo-analyzed-img" alt="Analyzed Body Map" class="hidden">
+                    <div class="tooltip-container" id="evo-node-tooltip">Hover over markers to view metrics</div>
+                  </div>
+                  <div class="canvas-actions" style="margin-top: 10px;">
+                    <button class="btn btn-xs btn-danger" id="btn-reset-evo-photo"><i class="fa-solid fa-trash"></i> Reset Image</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- History Log Box -->
+              <div class="history-logs-card glass-panel" style="margin-top: 20px;">
+                <h3>History Logs Tracker</h3>
+                <div class="history-logs-scroller" id="progress-history-list">
+                  <!-- Javascript updates -->
+                </div>
+              </div>
+
+            </div>
+
+            <div class="progress-right-side">
+              
+              <div class="analytics-charts-grid">
+                <div class="chart-card glass-panel">
+                  <h3>Weight Progress History (kg)</h3>
+                  <div class="chart-container">
+                    <canvas id="chart-weight-trend"></canvas>
+                  </div>
+                </div>
+
+                <div class="chart-card glass-panel">
+                  <h3>Calorie & Protein Consistency Trends</h3>
+                  <div class="chart-container">
+                    <canvas id="chart-macro-intake"></canvas>
+                  </div>
+                </div>
+
+                <div class="chart-card glass-panel">
+                  <h3>Hydration & Sleep Patterns</h3>
+                  <div class="chart-container">
+                    <canvas id="chart-hydration-sleep"></canvas>
+                  </div>
+                </div>
+
+                <div class="chart-card glass-panel">
+                  <h3>Workout Frequency Consistency</h3>
+                  <div class="chart-container">
+                    <canvas id="chart-workout-consistency"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="posture-evo-results-output glass-panel hidden" id="evo-results-output" style="margin-top: 20px;">
+                <h4>Posture & Predicted Forecasts</h4>
+                <div class="diagnostic-tag warning" style="margin-bottom: 10px;">Left Shoulder Dip detected (-1.2cm)</div>
+                <p class="tag-explainer">Volumetric proportions scan lags: Upper Chest Focus (High), Rear Deltoids (Moderate).</p>
+                <p class="tag-explainer" style="margin-top: 8px;"><strong>12-Week Predicted Forecast:</strong> Muscle Mass: +2.4 kg, Fat: -3.8 kg.</p>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================= SETTINGS PANEL ================= -->
+        <section id="panel-settings" class="app-panel">
+          <div class="settings-accordion-wrapper">
+
+            <!-- Section 1: User Profile -->
+            <div class="settings-accordion-item glass-panel" id="acc-profile">
+              <div class="settings-acc-header" onclick="toggleAccordion('acc-profile')">
+                <div class="settings-acc-icon-title">
+                  <div class="settings-acc-icon"><i class="fa-solid fa-user-gear"></i></div>
+                  <div class="settings-acc-title-block">
+                    <span class="settings-acc-label">User Profile</span>
+                    <span class="settings-acc-sublabel">Name, weight, height, goal</span>
+                  </div>
+                </div>
+                <button class="settings-acc-toggle-btn" aria-label="Expand">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+              </div>
+              <div class="settings-acc-body">
+                <div class="settings-acc-content">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="settings-name">Name</label>
+                      <input type="text" id="settings-name" value="Alexander">
+                    </div>
+                    <div class="form-group">
+                      <label for="settings-weight">Weight (<span class="unit-lbl-weight">kg</span>)</label>
+                      <input type="number" id="settings-weight" min="30" max="200" value="70">
+                    </div>
+                    <div class="form-group">
+                      <label for="settings-height">Height (<span class="unit-lbl-height">cm</span>)</label>
+                      <input type="number" id="settings-height" min="100" max="250" value="175">
+                    </div>
+                    <div class="form-group">
+                      <label for="settings-goal">Fitness Goal</label>
+                      <select id="settings-goal">
+                        <option value="weight-loss">Lose Weight</option>
+                        <option value="fat-loss">Lose Fat</option>
+                        <option value="muscle-gain">Gain Muscle</option>
+                        <option value="strength">Build Strength</option>
+                        <option value="endurance">Improve Endurance</option>
+                        <option value="general-fitness">Stay Healthy</option>
+                        <option value="body-recomp">Body Recomposition</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-top: 4px;">
+                    <label>Health Conditions</label>
+                    <div class="settings-health-checklist" id="settings-health-conditions-list">
+                      <!-- dynamic checks -->
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" id="btn-save-profile-settings" style="margin-top: 8px;">
+                    <i class="fa-regular fa-floppy-disk"></i> Save Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Theme & Preferences -->
+            <div class="settings-accordion-item glass-panel" id="acc-theme">
+              <div class="settings-acc-header" onclick="toggleAccordion('acc-theme')">
+                <div class="settings-acc-icon-title">
+                  <div class="settings-acc-icon"><i class="fa-solid fa-palette"></i></div>
+                  <div class="settings-acc-title-block">
+                    <span class="settings-acc-label">Theme & Preferences</span>
+                    <span class="settings-acc-sublabel">Dark mode, accent color, font size</span>
+                  </div>
+                </div>
+                <button class="settings-acc-toggle-btn" aria-label="Expand">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+              </div>
+              <div class="settings-acc-body">
+                <div class="settings-acc-content">
+                  <div class="setting-toggle-row">
+                    <div class="details">
+                      <h4>Dark / Light Mode</h4>
+                      <p>Toggle between dark and light interface.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="settings-theme-mode" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-toggle-row">
+                    <div class="details">
+                      <h4>Accent Color</h4>
+                      <p>Choose your glow accent color.</p>
+                    </div>
+                    <div class="settings-accent-picker" id="settings-accent-picker">
+                      <button class="accent-swatch active" data-accent="cyan" title="Electric Cyan" style="background: #00F2FE;"></button>
+                      <button class="accent-swatch" data-accent="purple" title="Cyber Purple" style="background: #7F00FF;"></button>
+                      <button class="accent-swatch" data-accent="red" title="Crimson Red" style="background: #FF3B30;"></button>
+                    </div>
+                    <!-- hidden select keeps existing JS working -->
+                    <select id="settings-theme-accent" style="display:none;">
+                      <option value="cyan" selected>Electric Cyan</option>
+                      <option value="purple">Cyber Purple</option>
+                      <option value="red">Crimson Red</option>
+                    </select>
+                  </div>
+                  <div class="setting-toggle-row">
+                    <div class="details">
+                      <h4>Font Size</h4>
+                      <p>Scale the interface text size.</p>
+                    </div>
+                    <div class="settings-font-btns">
+                      <button class="font-size-btn" data-size="small">S</button>
+                      <button class="font-size-btn active" data-size="medium">M</button>
+                      <button class="font-size-btn" data-size="large">L</button>
+                    </div>
+                    <!-- hidden select keeps existing JS working -->
+                    <select id="settings-font-size" style="display:none;">
+                      <option value="small">Small</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="large">Large</option>
+                    </select>
+                  </div>
+                  <div class="setting-toggle-row">
+                    <div class="details">
+                      <h4>Measurement Units</h4>
+                      <p>Metric (kg/cm) or Imperial (lb/ft).</p>
+                    </div>
+                    <select id="settings-units" style="width: auto;">
+                      <option value="metric" selected>Metric</option>
+                      <option value="imperial">Imperial</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 3: Notifications & Assist -->
+            <div class="settings-accordion-item glass-panel" id="acc-assist">
+              <div class="settings-acc-header" onclick="toggleAccordion('acc-assist')">
+                <div class="settings-acc-icon-title">
+                  <div class="settings-acc-icon"><i class="fa-solid fa-bell"></i></div>
+                  <div class="settings-acc-title-block">
+                    <span class="settings-acc-label">Notifications & Assist</span>
+                    <span class="settings-acc-sublabel">Voice assist, supplements</span>
+                  </div>
+                </div>
+                <button class="settings-acc-toggle-btn" aria-label="Expand">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+              </div>
+              <div class="settings-acc-body">
+                <div class="settings-acc-content">
+                  <div class="setting-toggle-row">
+                    <div class="details">
+                      <h4>Voice Assistant</h4>
+                      <p>Auditory guidance prompts for rest intervals.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="settings-voice-assist">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                  <div class="setting-toggle-row">
+                    <div class="details">
+                      <h4>Supplement Suggestions</h4>
+                      <p>Show supplement info and recommendations.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="settings-supp-toggle" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 4: Data & Reset -->
+            <div class="settings-accordion-item glass-panel settings-danger-card" id="acc-data">
+              <div class="settings-acc-header" onclick="toggleAccordion('acc-data')">
+                <div class="settings-acc-icon-title">
+                  <div class="settings-acc-icon danger-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div class="settings-acc-title-block">
+                    <span class="settings-acc-label">Data & Reset</span>
+                    <span class="settings-acc-sublabel">Export or reset your data</span>
+                  </div>
+                </div>
+                <button class="settings-acc-toggle-btn" aria-label="Expand">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+              </div>
+              <div class="settings-acc-body">
+                <div class="settings-acc-content">
+                  <p style="font-size: 13px; color: var(--text-muted);">Manage local data profiles. Factory Reset clears all cached onboarding parameters.</p>
+                  <div class="settings-danger-actions">
+                    <button class="btn btn-outline" id="btn-export-data"><i class="fa-solid fa-download"></i> Export JSON</button>
+                    <button class="btn btn-danger" id="btn-clear-data"><i class="fa-solid fa-trash-can"></i> Factory Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+  <!-- QUICK LOG MODAL -->
+  <div id="quick-log-modal" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-square-plus icon-cyan"></i> Log Metrics</h3>
+        <button class="btn-modal-close" id="btn-close-log-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="form-group">
+          <label for="log-weight">Log Today's Weight (<span class="unit-lbl-weight">kg</span>)</label>
+          <input type="number" id="log-weight" step="0.1" placeholder="70.5">
+        </div>
+
+        <div class="form-group">
+          <label for="log-water">Water Hydration (Liters to add)</label>
+          <select id="log-water">
+            <option value="0">0.0 L</option>
+            <option value="0.25">0.25 L (1 glass)</option>
+            <option value="0.5" selected>0.50 L (1 shaker)</option>
+            <option value="1.0">1.00 L (1 bottle)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="log-sleep">Sleep Logged Last Night (hours)</label>
+          <input type="number" id="log-sleep" step="0.5" placeholder="7.5">
+        </div>
+
+        <div class="form-group">
+          <label for="log-calories">Extra Calories Eaten (kcal)</label>
+          <input type="number" id="log-calories" placeholder="250">
+        </div>
+
+        <div class="form-group">
+          <label for="log-protein">Extra Protein Intake (grams)</label>
+          <input type="number" id="log-protein" placeholder="20">
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-cancel-log-modal">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-log-modal">Save Entry <i class="fa-regular fa-square-check"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXERCISE GUIDE & TIMER MODAL -->
+  <div id="exercise-guide-modal" class="modal-overlay">
+    <div class="modal-card glass-panel timer-modal-card">
+      <div class="modal-header">
+        <h3 id="ex-modal-title">Bench Press</h3>
+        <button class="btn-modal-close" id="btn-close-ex-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="ex-modal-split">
+          
+          <div class="ex-modal-visuals">
+            <div class="ex-demonstration-box">
+              <div class="animated-exercise-container" id="ex-anim-container">
+                <!-- SVG anim -->
+              </div>
+            </div>
+            <div class="ex-attributes-row">
+              <span class="badge" id="ex-modal-diff">Intermediate</span>
+              <span class="badge" id="ex-modal-muscle">Pectorals</span>
+              <span class="badge" id="ex-modal-cals">24 kcal</span>
+            </div>
+          </div>
+
+          <div class="ex-modal-instructions">
+            <h4>Instructions</h4>
+            <ol id="ex-modal-steps">
+              <!-- Steps populated by JS -->
+            </ol>
+            
+            <div class="safety-advisory alert-warning">
+              <h5><i class="fa-solid fa-triangle-exclamation"></i> Safety Form Note</h5>
+              <p id="ex-modal-safety"></p>
+            </div>
+          </div>
+
+        </div>
+
+        <hr class="modal-divider">
+
+        <!-- Live Workout Tracker & Rest Timer -->
+        <div class="workout-tracker-row">
+          
+          <div class="sets-tracker-box">
+            <h4>Track Today's Sets</h4>
+            <div class="sets-log-row" id="ex-sets-checkboxes">
+              <!-- Checkboxes dynamically generated -->
+            </div>
+          </div>
+
+          <div class="rest-timer-box">
+            <h4>Rest Interval Timer</h4>
+            <div class="timer-display-controls">
+              <span class="timer-countdown" id="timer-countdown-val">01:30</span>
+              <div class="timer-buttons">
+                <button class="btn btn-xs btn-primary" id="btn-timer-start-pause"><i class="fa-solid fa-play"></i> Start</button>
+                <button class="btn btn-xs btn-outline" id="btn-timer-reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                <button class="btn btn-xs btn-outline" id="btn-timer-add-30">+30s</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-prev-exercise"><i class="fa-solid fa-circle-arrow-left"></i> Prev Exercise</button>
+        <button class="btn btn-primary" id="btn-next-exercise">Next Exercise <i class="fa-solid fa-circle-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
